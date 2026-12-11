@@ -1,12 +1,18 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { useEffect, useState } from "react";
-import Confetti from "react-confetti";
+
+// Carrega a biblioteca em um chunk separado, só no navegador, para não
+// pesar no bundle inicial da página.
+const Confetti = dynamic(() => import("react-confetti"), { ssr: false });
 
 export default function Confetes() {
   const [dimensoes, setDimensoes] = useState(null);
 
   useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
     function atualizar() {
       setDimensoes({ width: window.innerWidth, height: window.innerHeight });
     }

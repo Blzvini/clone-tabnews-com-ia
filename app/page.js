@@ -1,15 +1,21 @@
 import Confetes from "./components/Confetes";
 import styles from "./page.module.css";
 
-export const dynamic = "force-dynamic";
+// Regenera a página em segundo plano (ISR) no máximo a cada 60 segundos,
+// em vez de consultar a API do TabNews a cada visita.
+export const revalidate = 60;
 
 const URL_TABNEWS = "https://www.tabnews.com.br";
+const TEMPO_LIMITE_MS = 5000;
 
 async function buscarTotalDeConteudos() {
   try {
     const resposta = await fetch(
       `${URL_TABNEWS}/api/v1/contents?page=1&per_page=1&strategy=new`,
-      { cache: "no-store" },
+      {
+        next: { revalidate: 60 },
+        signal: AbortSignal.timeout(TEMPO_LIMITE_MS),
+      },
     );
 
     if (!resposta.ok) return null;
