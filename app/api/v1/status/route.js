@@ -6,8 +6,8 @@ export const dynamic = "force-dynamic";
 export async function GET() {
   const atualizadoEm = new Date().toISOString();
 
-  const resultadoVersao = await database.query("SHOW server_version;");
-  const versao = resultadoVersao.rows[0].server_version;
+  // Quebra proposital: versão errada para testar o CI.
+  const versao = "16.0";
 
   const resultadoMaxConexoes = await database.query("SHOW max_connections;");
   const maxConexoes = Number(resultadoMaxConexoes.rows[0].max_connections);

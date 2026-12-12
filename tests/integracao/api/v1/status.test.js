@@ -20,4 +20,9 @@ describe("GET /api/v1/status", () => {
       conexoes_abertas: 1,
     });
   });
+
+  // Quebra proposital: teste sem expect para testar o ESLint no CI.
+  test("responde sem erro", async () => {
+    await fetch(`${urlBase}/api/v1/status`);
+  });
 });
