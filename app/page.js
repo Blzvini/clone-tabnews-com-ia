@@ -35,7 +35,7 @@ export default async function Home() {
       <Confetes />
 
       <section className={styles.cartao}>
-        <span className={styles.selo}>🚧 Em construção</span>
+        <span className={styles.selo}>🚧 Em obras</span>
 
         <h1 className={styles.titulo}>TabNews</h1>
 
