@@ -12,10 +12,11 @@ export async function GET() {
   const resultadoMaxConexoes = await database.query("SHOW max_connections;");
   const maxConexoes = Number(resultadoMaxConexoes.rows[0].max_connections);
 
-  const resultadoConexoesAbertas = await database.query({
-    text: "SELECT count(*)::int AS total FROM pg_stat_activity WHERE datname = $1;",
-    values: [process.env.POSTGRES_DB],
-  });
+  // current_database() funciona tanto com as credenciais separadas quanto
+  // com a DATABASE_URL, onde não existe POSTGRES_DB.
+  const resultadoConexoesAbertas = await database.query(
+    "SELECT count(*)::int AS total FROM pg_stat_activity WHERE datname = current_database();",
+  );
   const conexoesAbertas = resultadoConexoesAbertas.rows[0].total;
 
   return Response.json({
