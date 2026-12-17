@@ -1,11 +1,22 @@
 import { Client } from "pg";
 
-// Na Vercel (ex.: preview com Neon) existe a DATABASE_URL, que é preferida.
+// Na Vercel o banco chega por uma URL: a DATABASE_URL_PROD em production e
+// a DATABASE_URL no preview. Quando existe, ela é preferida.
+function obterUrlDoBanco() {
+  if (process.env.VERCEL_ENV === "production") {
+    return process.env.DATABASE_URL_PROD;
+  }
+
+  return process.env.DATABASE_URL;
+}
+
 // Bancos gerenciados exigem SSL; o Postgres local do Docker não usa SSL.
 function obterConfiguracao() {
-  if (process.env.DATABASE_URL) {
+  const urlDoBanco = obterUrlDoBanco();
+
+  if (urlDoBanco) {
     return {
-      connectionString: process.env.DATABASE_URL,
+      connectionString: urlDoBanco,
       ssl: true,
     };
   }
