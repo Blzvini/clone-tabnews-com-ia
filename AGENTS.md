@@ -44,7 +44,7 @@ As versões exatas estão no `package.json`.
 - Dê à branch um nome curto e descritivo, em português (ex.: `rota-status`).
 - Faça os commits na branch, envie com `git push -u origin <branch>` e abra o
   PR para a `main` com `gh pr create`.
-- Depois do merge, apague a branch remota e a local, e volte para a `main`
-  atualizada:
-  `git checkout main && git pull && git branch -d <branch> && git push origin --delete <branch>`
-  (se o merge já apagou a remota, `gh pr merge --delete-branch` faz as duas coisas).
+- Depois do merge, apague a branch remota e a local e volte para a `main`
+  atualizada. `gh pr merge --merge --delete-branch` faz o merge, apaga as duas
+  branches e volta para a `main`; confira com `git branch -a` e rode
+  `git pull` na `main`.
