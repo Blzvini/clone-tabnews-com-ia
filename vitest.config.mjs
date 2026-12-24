@@ -7,5 +7,9 @@ export default defineConfig({
     // desliga ao final, mesmo que algum teste falhe.
     globalSetup: ["./tests/servidor.js"],
     testTimeout: 15000,
+    // Falha qualquer teste que termine sem executar nenhum `expect`.
+    expect: {
+      requireAssertions: true,
+    },
   },
 });
