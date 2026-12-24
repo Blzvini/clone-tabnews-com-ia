@@ -26,6 +26,9 @@
     "url": "https://github.com/Blzvini/clone-tabnews-com-ia/issues"
   },
   "homepage": "https://github.com/Blzvini/clone-tabnews-com-ia#readme",
+  "engines": {
+    "node": "26.x"
+  },
   "dependencies": {
     "next": "16.2.12",
     "pg": "^8.23.1",
